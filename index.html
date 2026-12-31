@@ -99,6 +99,12 @@ header button.pri{background:#fff;color:#0a3d62;box-shadow:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .note{background:#fff;border:1px solid #d5e1ea;border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(7,44,74,.06)}
 .lt{font-weight:700;color:var(--brand);margin:16px 2px 8px;font-size:.9rem;letter-spacing:1.5px;border-bottom:2px solid #cfe0ea;padding-bottom:3px}
+/* iOS Safari fix: sheet must size to its content */
+dialog{max-height:90vh;max-height:90dvh}
+dialog[open]{display:flex;flex-direction:column}
+.dh{flex:none}
+.db{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+dialog:focus{outline:none}
 </style></head><body>
 <header>
  <div class="brand"><span class="logo" aria-hidden="true">&#8478;</span><div><h1>Pharmacy quick reference</h1><div class="sub2">Enteral tubes &middot; Paediatric doses &middot; Medications &middot; Pregnancy &amp; breastfeeding</div></div></div>
@@ -161,6 +167,7 @@ $('#chips').onclick=e=>{const k=e.target.dataset.k;if(!k)return;F.chip=k;documen
 $('#q').oninput=e=>{F.q=e.target.value;render()};
 $('#list').onclick=e=>{const b=e.target.closest('.item');if(b)show(b.dataset.id)};
 const dlg=$('#dlg');
+(()=>{if(!dlg.showModal)return;const sm=dlg.showModal.bind(dlg);dlg.showModal=function(){sm();dlg.tabIndex=-1;try{dlg.focus({preventScroll:true})}catch(e){}const b=dlg.querySelector('.db');if(b)b.scrollTop=0}})();
 function row(t,v,cls){return v?`<div class="box"><h3>${t}</h3>${cls?`<span class="t ${cls}">${esc(v)}</span>`:esc(v)}</div>`:''}
 function show(id){const d=all().find(x=>x.id===id);if(!d)return;if(d.kind==='ped')return pshow(d);if(d.kind==='med')return mshow(d);if(d.kind==='pb')return bshow(d);
  const[c,l]=verdict(d);
