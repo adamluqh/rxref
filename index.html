@@ -314,8 +314,91 @@ body:before{background:#2587dc url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAA
  .art{right:0}
  .hero .wrap{padding-inline:10px}
 }
+#dashboard{background:linear-gradient(#ecffbb,#94ed69);color:#144b27;font-weight:bold;border-radius:30px;border:1px solid white;box-shadow:var(--edge);font-size:14px}
+#dismiss,#backup{margin-left:auto}
+.guide,.recent{text-align:left;background:var(--bg);overflow-wrap:anywhere}
+.guide strong{display:block;font-size:24px;color:var(--brand)}
+.recent{display:block;width:100%;margin:6px 0;font-size:14px}
+.recent .sub{display:block}
+.guide:hover,.recent:hover{border-color:var(--brand)}
+#backup:disabled{opacity:.5;cursor:default}
+.topline .search{min-width:0}
+#q{min-width:0}
+@media(max-width:900px){.brand:has(#dashboard:not([hidden])){height:auto;flex-wrap:wrap}}
+#styles{display:flex;flex:none;gap:3px;padding:4px;border:1px solid var(--rim);border-radius:30px;background:var(--pane);box-shadow:var(--edge);margin-left:auto}
+#styles button{border:none;border-radius:24px;background:transparent;color:var(--mute);padding:7px 12px;font-size:13px;font-weight:600}
+#styles button[aria-pressed=true]{background:var(--active);color:white;box-shadow:var(--edge)}
+#theme{margin-left:0;flex:none}
+.topline .search{flex:1}
+.topline button{white-space:nowrap}
+@media(max-width:900px),(max-height:549px){
+ .brand{height:auto;flex-wrap:wrap;gap:8px}
+ .topline .search{flex:1 0 100%}
+ #theme{margin-left:auto}
+ #styles{order:4;margin:0}
+}
+@media(max-width:680px){
+ #styles{flex-basis:100%;justify-content:center}
+ #styles button{flex:1}
+}
+@media(min-width:901px) and (max-width:1150px){
+ .topline{gap:6px;flex-wrap:wrap}
+ .topline:has(#dashboard:not([hidden])) .search{flex-basis:100%}
+ #styles button{padding-inline:8px}
+}
+:root[data-ui=modern]{
+ --ink:#1b2043;--mute:#474e70;--brand:#5041c6;--pri:#5546cc;--line:#67639933;
+ --pane:#ffffff8f;--glass:#ffffff62;--rim:#ffffffb8;--field:#ffffffbf;
+ --edge:0 10px 36px #3234710d;--active:linear-gradient(115deg,#5143c6,#7052db);
+ --tint:#e5e3ff;--mesh:radial-gradient(ellipse at 85% 5%,#b4a1ff,transparent 51%),radial-gradient(ellipse at 8% 94%,#87e9df,transparent 53%),radial-gradient(ellipse at 95% 96%,#ffccde,transparent 52%),linear-gradient(135deg,#c2daff,#eeeaff)
+}
+:root[data-ui=modern][data-theme=dark]{
+ --ink:#f3f3ff;--mute:#c5c8e4;--brand:#c2b9ff;--line:#c3c2ff29;--card:#191931;--bg:#21233c;
+ --pane:#14152ca6;--glass:#1617328a;--rim:#ffffff24;--field:#242745dc;--tint:#393264;
+ --mesh:radial-gradient(ellipse at 85% 5%,#543496,transparent 54%),radial-gradient(ellipse at 5% 94%,#07525c,transparent 50%),radial-gradient(ellipse at 95% 96%,#55284a,transparent 53%),#0e1125
+}
+[data-ui=modern] body:before{background:var(--mesh);background-blend-mode:normal}
+[data-ui=modern] body{font-family:Inter,system-ui,sans-serif}
+[data-ui=modern] :is(.side,.library,.note,.hero,.tabs,#styles,#theme,#login,#q){background-color:var(--glass);backdrop-filter:blur(26px) saturate(120%);box-shadow:var(--edge)}
+[data-ui=modern] .brand strong,[data-ui=modern] h1{color:var(--ink);text-shadow:none}
+[data-ui=modern] .identity strong{font-size:17px;line-height:1.14}
+[data-ui=modern] :is(.logo,button.tab[aria-pressed=true],.chip[aria-pressed=true],#theme .chosen,#dashboard,.dh,button.pri){background:var(--active);color:white;box-shadow:none;text-shadow:none;border-color:transparent}
+[data-ui=modern] .logo{border-radius:12px}
+[data-ui=modern] .art{display:none}
+[data-ui=modern] .hero{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:linear-gradient(110deg,var(--pane),#a292ff44);margin:0 0 14px}
+[data-ui=modern] .hero .wrap{padding:24px;min-height:105px;display:flex;align-items:center}
+[data-ui=modern] h1{font-size:clamp(26px,2.65vw,42px);letter-spacing:-.045em;max-width:88%;line-height:1.15}
+[data-ui=modern] h1:before{content:'PHARMACY REFERENCE';display:block;font-size:11px;letter-spacing:.14em;font-weight:700;margin-bottom:9px;color:var(--brand)}
+.flow{display:none}
+[data-ui=modern] .flow{display:block;position:absolute;right:0;top:0;height:100%;width:45%;z-index:-1;pointer-events:none}
+[data-ui=modern] :is(.tools,#list,.tabs,.chips){background:transparent;border:none;box-shadow:none;backdrop-filter:none}
+[data-ui=modern] #list{padding:0 5px;scrollbar-color:var(--line) transparent}
+[data-ui=modern] .tools{padding:0 6px}
+[data-ui=modern] .lt{color:var(--brand);text-shadow:none;font-size:16px;padding:4px}
+[data-ui=modern] .lt:after{background:var(--line)}
+[data-ui=modern] .item{background:var(--pane);border:1px solid var(--rim);box-shadow:none;border-radius:16px;padding-block:15px}
+[data-ui=modern] .item:is(:hover,:focus-visible){background:var(--field);border-color:var(--brand);box-shadow:0 5px 14px #5344ae1c}
+[data-ui=modern] .item b{font-size:14px;font-weight:650}
+[data-ui=modern] .av{background:var(--tint);color:var(--brand);box-shadow:none;border-radius:13px}
+[data-ui=modern] .chip:before{box-shadow:none;background:transparent;border:1.5px solid currentColor;width:10px;height:10px}
+[data-ui=modern] .chip[aria-pressed=true]:before{background:white}
+[data-ui=modern] .note{background:var(--pane)}
+[data-ui=modern] :is(#login,#theme,#styles,#q,#sort,#mobileFilter){background-color:var(--pane);border-radius:15px}
+[data-ui=modern] #styles button{border-radius:11px}
+[data-ui=modern] #theme span{border-radius:10px}
+[data-ui=modern] .t{font-size:12px;font-weight:600}
+@media(max-width:900px),(max-height:549px){
+ [data-ui=modern] .tabs{background:var(--pane);padding:7px}
+ [data-ui=modern] .hero{width:100%}
+ [data-ui=modern] .hero .wrap{min-height:80px;padding:16px}
+ [data-ui=modern] .flow{width:28%;opacity:.5}
+ [data-ui=modern] .brand strong{font-size:14px}
+}
 </style>
 <script>
+let design='modern';
+try{if(localStorage.getItem('pharmacy-design')==='aero')design='aero'}catch{}
+document.documentElement.dataset.ui=design;
 const systemTheme=matchMedia('(prefers-color-scheme: dark)');
 let mode=systemTheme.matches?'dark':'light';
 try{mode=localStorage.getItem('pharmacy-theme')||mode}catch{}
@@ -326,10 +409,21 @@ document.documentElement.dataset.theme=mode;
 <g fill="url(#surf)" stroke="#ffffff66"><path d="M-10 270Q500 850 1450 205V910H-10Z"/><path d="M-10 690C400 140 1100 900 1450 390V910H-10Z"/><path d="M-10 850Q800 870 1450 410V910H-10Z"/></g></svg>
 <header><div class="wrap">
 <div class="brand"><div class="identity"><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"><path d="M12 4v16M4 12h16"/></svg></span><strong>Pharmacy Quick Reference</strong></div><div class="topline"><div class="search"><input id="q" type="search" placeholder="Search by drug name, brand or code" aria-label="Search drugs"><kbd>/</kbd></div>
+<div id="styles" role="group" aria-label="Interface style"><button data-style="modern">Modern</button><button data-style="aero">Frutiger Aero</button></div>
 <button id="theme" role="switch" aria-label="Dark mode">
 <span aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span>
 <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg></span></button>
 <script>
+const designs=document.querySelectorAll('#styles button');
+function applyDesign(){
+ document.documentElement.dataset.ui=design;
+ designs.forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.style===design));
+}
+designs.forEach(btn=>btn.onclick=()=>{
+ design=btn.dataset.style;applyDesign();
+ try{localStorage.setItem('pharmacy-design',design)}catch{}
+});
+applyDesign();
 const switcher=document.getElementById('theme');
 function displayMode(){
  const dark=mode==='dark';
@@ -345,7 +439,7 @@ switcher.onclick=()=>{
  try{localStorage.setItem('pharmacy-theme',mode)}catch{}
 };
 displayMode();
-</script><button id="login">Owner login</button><button id="add" hidden>Add drug</button></div></div>
+</script><button id="login">Owner login</button><button id="dashboard" hidden>Dashboard</button><button id="add" hidden>Add drug</button></div></div>
  <aside class="side"><div class="tabs" role="group" aria-label="Reference sections"><button class="tab" data-t="ent" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 3h10M6 3v8a3 3 0 006 0V3M9 14v3a5 5 0 0010 0V8M5 7h7M17 4h4v4h-4Z"/></svg>Enteral tube <span class="n"></span></button><button class="tab" data-t="ped" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0ZM12 3q-4 4 0 4M9 11v1m6 -1v1m-5 3q2 2 4 0"/></svg>Paediatric dosing <span class="n"></span></button><button class="tab" data-t="med" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12L12 4A5.66 5.66 0 0120 12L12 20A5.66 5.66 0 014 12ZM8 8L16 16"/></svg>Common medications <span class="n"></span></button><button class="tab" data-t="pb" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 21L3 12C-3 4 7 -1 12 6C17 -1 27 4 21 12Z"/></svg>Pregnancy &amp; breastfeeding <span class="n"></span></button></div><div class="chips" id="chips"></div><select aria-label="Enteral filter" id="mobileFilter"></select>
  <select id="cat" hidden aria-label="Category"></select></aside></div></header>
 
@@ -354,7 +448,7 @@ displayMode();
  <p class="note" id="bnote" hidden>Breastfeeding risk levels (0 to 3) follow e-lactancia.org (APILAM, CC BY-NC-SA 4.0): 0 very low risk, 1 low risk, 2 high risk, 3 very high risk. Pregnancy guidance follows the UKTIS "Best use of medicines in pregnancy" leaflets (medicinesinpregnancy.org, UK) where a leaflet exists, otherwise it is a general summary. UK guidance may differ from local practice. Always confirm in MIMS, BNF, the hospital formulary or the full source entry.</p>
  <p class="note" id="mnote" hidden>Summary reference only. Doses shown are usual adult doses. Always confirm the indication, renal and liver function, interactions and local guidance in MIMS, BNF or the hospital formulary.</p>
  <p class="note" id="pnote" hidden>Quick check only. Refer to other references for indication-specific doses. Source: PED dosing guide for common drugs (last reviewed 1/4/2024). Always check the patient's weight, age and contraindications.</p>
-  <p class="note" id="enote">Source: SunMed enteral feeding medication guide (formulary items only). Check the exact product and formulation before acting, and never crush modified-release products. Contact Pharmacy or the prescriber when unsure.</p><div class="library"><section class="hero"><div class="wrap"><svg class="art" viewBox="85 -5 210 210" aria-hidden="true">
+  <p class="note" id="enote">Source: SunMed enteral feeding medication guide (formulary items only). Check the exact product and formulation before acting, and never crush modified-release products. Contact Pharmacy or the prescriber when unsure.</p><div class="library"><section class="hero"><div class="wrap"><svg class="flow" aria-hidden="true" viewBox="0 0 440 140" preserveAspectRatio="none" fill="none"><defs><linearGradient id="silk"><stop stop-color="#9160ff" stop-opacity="0"/><stop offset=".55" stop-color="#8a61ff"/><stop offset="1" stop-color="#5de4ed"/></linearGradient></defs><g stroke="url(#silk)" stroke-width="1.4"><path d="M0 100 C160 180 220 -160 330 56 S480 65 510 5"/><path d="M0 102 C160 175 220 -153 330 58 S480 59 510 5"/><path d="M0 104 C160 170 220 -146 330 60 S480 53 510 5"/><path d="M0 106 C160 165 220 -139 330 62 S480 47 510 5"/><path d="M0 108 C160 160 220 -132 330 64 S480 41 510 5"/><path d="M0 110 C160 155 220 -125 330 66 S480 35 510 5"/><path d="M0 112 C160 150 220 -118 330 68 S480 29 510 5"/><path d="M0 114 C160 145 220 -111 330 70 S480 23 510 5"/><path d="M0 116 C160 140 220 -104 330 72 S480 17 510 5"/><path d="M0 118 C160 135 220 -97 330 74 S480 11 510 5"/><path d="M0 120 C160 130 220 -90 330 76 S480 5 510 5"/><path d="M0 122 C160 125 220 -83 330 78 S480 -1 510 5"/><path d="M0 124 C160 120 220 -76 330 80 S480 -7 510 5"/><path d="M0 126 C160 115 220 -69 330 82 S480 -13 510 5"/><path d="M0 128 C160 110 220 -62 330 84 S480 -19 510 5"/><path d="M0 130 C160 105 220 -55 330 86 S480 -25 510 5"/><path d="M0 132 C160 100 220 -48 330 88 S480 -31 510 5"/><path d="M0 134 C160 95 220 -41 330 90 S480 -37 510 5"/><path d="M0 136 C160 90 220 -34 330 92 S480 -43 510 5"/><path d="M0 138 C160 85 220 -27 330 94 S480 -49 510 5"/><path d="M0 140 C160 80 220 -20 330 96 S480 -55 510 5"/><path d="M0 142 C160 75 220 -13 330 98 S480 -61 510 5"/><path d="M0 144 C160 70 220 -6 330 100 S480 -67 510 5"/><path d="M0 146 C160 65 220 1 330 102 S480 -73 510 5"/><path d="M0 148 C160 60 220 8 330 104 S480 -79 510 5"/><path d="M0 150 C160 55 220 15 330 106 S480 -85 510 5"/><path d="M0 152 C160 50 220 22 330 108 S480 -91 510 5"/><path d="M0 154 C160 45 220 29 330 110 S480 -97 510 5"/><path d="M0 156 C160 40 220 36 330 112 S480 -103 510 5"/><path d="M0 158 C160 35 220 43 330 114 S480 -109 510 5"/><path d="M0 160 C160 30 220 50 330 116 S480 -115 510 5"/><path d="M0 162 C160 25 220 57 330 118 S480 -121 510 5"/><path d="M0 164 C160 20 220 64 330 120 S480 -127 510 5"/><path d="M0 166 C160 15 220 71 330 122 S480 -133 510 5"/></g></svg><svg class="art" viewBox="85 -5 210 210" aria-hidden="true">
 <defs>
 <radialGradient id="bubble" cx=".48" cy=".43" r=".57">
 <stop stop-color="#fff" stop-opacity=".04"/><stop offset=".69" stop-color="#7ffcff" stop-opacity=".16"/><stop offset=".85" stop-color="#00a9eb" stop-opacity=".42"/><stop offset=".95" stop-color="#c1ffff" stop-opacity=".88"/><stop offset="1" stop-color="white"/></radialGradient>
@@ -518,22 +612,76 @@ function form(d){if(tab==='ped'||(d&&d.kind==='ped'))return pform(d);if(tab==='m
  $('#th').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){cur.splice(+i,1);th()}};
  $('#fi').onchange=async e=>{if(!sb)return;for(const f of e.target.files){const p=d.id+'/'+Date.now()+'-'+f.name.replace(/[^\w.]/g,'_');const{error}=await sb.storage.from('drug-images').upload(p,f);if(error){alert_('Upload failed: '+error.message);continue}cur.push(sb.storage.from('drug-images').getPublicUrl(p).data.publicUrl)}th();e.target.value=''};
  $('#sv').onclick=async()=>{const o={id:d.id,images:cur};document.querySelectorAll('#f [name]').forEach(e=>o[e.name]=e.value.trim());if(!o.name){e=$('#f [name=name]');e.focus();return}await save(o);dlg.close()}}
-async function save(o){const m={...(edits[o.id]||{}),...o};edits[o.id]=m;render();if(!sb)return;
- const{error}=await sb.from('entries').upsert({id:o.id,data:m,deleted:!!m.deleted,updated_at:new Date().toISOString()});if(error)alert_('Could not save: '+error.message)}
+async function save(o){if(!owner||!sb)return;const m={...(edits[o.id]||{}),...o};
+ const{error}=await sb.from('entries').upsert({id:o.id,data:m,deleted:!!m.deleted,updated_at:new Date().toISOString()});if(error)alert_('Could not save: '+error.message);else await load()}
 function alert_(m){$('#count').textContent=m}
 $('#add').onclick=()=>form();
 $('#reset').onclick=async()=>{if(!$('#reset').dataset.s){$('#reset').dataset.s=1;$('#reset').textContent='Tap again to reset everything';return}
- try{await sb.from('entries').delete().neq('id','')}catch(e){}edits={};$('#reset').textContent='Reset all my edits';delete $('#reset').dataset.s;render()};
+ if(!owner)return;const {error}=await sb.from('entries').delete().neq('id','');if(error){alert_('Reset failed');return}await load();$('#reset').textContent='Reset all my edits';delete $('#reset').dataset.s;render()};
 render();
 const row_=r=>r.deleted?{id:r.id,deleted:true}:{...r.data,id:r.id};
-function setOwner(s){owner=!!s;$('#add').hidden=!owner;$('#login').textContent=owner?'Sign out':'Owner login';render()}
+let signedIn=false, lastSync=null, changes=[], requestId=0;
+const sections={ent:'Enteral tube',ped:'Paediatric dosing',med:'Common medications',pb:'Pregnancy & breastfeeding'};
+function setOwner(s){
+ const wasOwner=owner;
+ signedIn=!!s?.user;
+ owner=s?.user?.app_metadata?.role==='owner';
+ if(wasOwner&&!owner&&dlg.open)dlg.close();
+ $('#dashboard').hidden=!owner;
+ $('#add').hidden=!owner;
+ $('#login').textContent=signedIn?'Sign out':'Owner login';
+ render();
+ if(signedIn&&!owner)alert_('Read-only account. Owner role required.');
+}
+async function load(){
+ const id=++requestId, rows=[];
+ try{
+  for(let offset=0;;){
+   const {data,error,count}=await sb.from('entries').select('*',{count:'exact'}).order('id').range(offset,offset+499);
+   if(error||!data)throw error;
+   rows.push(...data);offset+=data.length;
+   if(offset>=count)break;
+   if(!data.length)throw Error('Incomplete');
+  }
+  if(id!==requestId)return;
+  edits=Object.fromEntries(rows.map(r=>[r.id,row_(r)]));
+  changes=rows.sort((a,b)=>String(b.updated_at||'').localeCompare(String(a.updated_at||'')));
+  lastSync=new Date();render();
+ }catch{if(id===requestId){lastSync=null;alert_('Sync failed. Showing cached entries.');}}
+}
+$('#dashboard').onclick=async()=>{
+ if(!owner)return;
+ dlg.innerHTML='<div class="dh"><h2>Owner dashboard</h2></div><div class="db"><p>Refreshing records…</p><button id="dismiss">Close</button></div>';
+ $('#dismiss').onclick=()=>dlg.close();dlg.showModal();
+ await load();
+ if(!owner||!dlg.open||!$('#dismiss'))return;
+ const drugs=allAll(), byId=new Map(drugs.map(d=>[d.id,d]));
+ const recent=changes.slice(0,10);
+ dlg.innerHTML=`<div class="dh"><div class="row"><h2>Owner dashboard</h2><button id="dismiss">Close</button></div>
+ <div class="sub">${lastSync?'Updated '+lastSync.toLocaleString():'Sync unavailable · local view only'}</div></div>
+ <div class="db"><div class="row"><h3>${drugs.length} active entries</h3><button class="pri" id="backup" ${lastSync?'':'disabled'}>Download JSON</button></div>
+ <div class="g2">${Object.entries(sections).map(([key,label])=>`<button class="guide" data-guide="${key}"><strong>${drugs.filter(d=>(d.kind||'ent')===key).length}</strong>${label}</button>`).join('')}</div>
+ <p class="sub">Select a guide to manage entries. The download includes active records, saved changes and image links. Image files are stored separately.</p>
+ <h3>Recently changed entries</h3>
+ ${recent.map((r,i)=>`<button class="recent" data-index="${i}" ${r.deleted?'disabled':''}>${esc(byId.get(r.id)?.name||r.id)}<span class="sub">${r.deleted?'Deleted · ':''}${r.updated_at?new Date(r.updated_at).toLocaleString():'Date unavailable'}</span></button>`).join('')||'<p>No saved changes to display.</p>'}</div>`;
+ $('#dismiss').onclick=()=>dlg.close();
+ const openGuide=k=>{dlg.close();document.querySelector('.tab[data-t="'+k+'"]').click()};
+ dlg.querySelectorAll('.guide').forEach(b=>b.onclick=()=>openGuide(b.dataset.guide));
+ dlg.querySelectorAll('.recent').forEach(b=>b.onclick=()=>{const d=byId.get(recent[b.dataset.index].id);if(owner&&d){openGuide(d.kind||'ent');show(d.id)}});
+ const snapshot={exportedAt:lastSync,entries:drugs,changes};
+ $('#backup').onclick=()=>{
+  if(!owner||!snapshot.exportedAt)return;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}));
+  a.download='pharmacy-'+snapshot.exportedAt.toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ };
+};
 window.addEventListener('DOMContentLoaded',async()=>{if(!window.supabase||SUPABASE_URL.startsWith('PASTE'))return;
  sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
- const{data:{session}}=await sb.auth.getSession();setOwner(session);sb.auth.onAuthStateChange((_e,s)=>setOwner(s));
- const load=async()=>{const{data}=await sb.from('entries').select('*');if(data){edits={};data.forEach(r=>edits[r.id]=row_(r));render()}};
+ const{data:{session}}=await sb.auth.getSession();setOwner(session);sb.auth.onAuthStateChange((event,s)=>{setOwner(s);if(event==='SIGNED_IN'||event==='SIGNED_OUT')setTimeout(load,0)});
  await load();sb.channel('entries').on('postgres_changes',{event:'*',schema:'public',table:'entries'},load).subscribe()});
 $('#login').onclick=async()=>{if(!sb){alert_('Supabase is not set up yet. See README.');return}
- if(owner){await sb.auth.signOut();return}
+ if(signedIn){await sb.auth.signOut();return}
  dlg.innerHTML='<div class="dh"><h2>Owner login</h2></div><div class="db"><label>Email<input id="em" type="email" autocomplete="username"></label><label>Password<input id="pw" type="password" autocomplete="current-password"></label><p id="er" class="sub"></p><div class="row"><button id="x">Cancel</button><button id="go" class="pri">Sign in</button></div></div>';
  dlg.showModal();$('#x').onclick=()=>dlg.close();
  $('#go').onclick=async()=>{const{error}=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});if(error)$('#er').textContent='Sign in failed: '+error.message;else dlg.close()}};
